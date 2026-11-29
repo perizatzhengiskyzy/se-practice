@@ -26,7 +26,7 @@ decision:
   release: "conditional"
 
 checker:
-  commit: "f9e8d7c"
+  commit: "3028957"
   pass: 31
   fail: 0
   error: 0
@@ -37,7 +37,7 @@ counts:
   risks_registered: 5
   risks_confirmed: 4
   tests_final: 20
-  agents_lines_changed: 9
+  agents_lines_changed: 10
 
 review_findings:
   - "R1 (C1-C6, AGENTS.md): provided/AGENTS.md contradicted AC4, referenced missing npm run test:unit, and permitted Supabase/login and Netlify deploys."
