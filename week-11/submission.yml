@@ -1,0 +1,59 @@
+schema: 1
+week: "11"
+
+student:
+  name: Perizat Zhengiskyzy
+  student_id: 24B031038
+  github: perizatzhengiskyzy
+
+assistant:
+  tool: Cursor
+  model: Claude Sonnet 4.5
+  environment: cursor
+
+reviewer:
+  tool: ChatGPT
+  model: GPT-5
+  same_model_as_builder: no
+
+project:
+  starting_point: week-10
+  baseline_commit: 1a3b0b3
+  language: ts
+  vitest: 1.6.1
+
+feature:
+  adapter: mock
+  timeout_ms: 1500
+  prompt_chosen: C
+
+counts:
+  tests_baseline: 20
+  tests_final: 30
+  cases_run: 9
+  findings_verified: 4
+  findings_confirmed: 2
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: yes
+
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 31c6eba
+  known_fails: []
+
+review_findings:
+  - "V1: changing form inputs in App.tsx left stale explanation visible - confirmed and fixed via resetDecision"
+  - "V2: isValidExplanationText in explain.ts allowed 'free to book' synonym when isAvailable is false (F2) - confirmed and fixed"
+  - "V3: reviewer claimed roomLabel allows prompt injection, but App.tsx uses a fixed select list - unsupported"
+  - "V4: reviewer hypothesized timer leak on rapid clicks, but button is disabled while explaining and clearTimeout runs in finally - unsupported"
+
+honesty:
+  changes_reviewed_by_me: yes
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
