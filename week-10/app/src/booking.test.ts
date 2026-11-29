@@ -114,3 +114,11 @@ describe('Practice 08 - Bug Reproduction', () => {
     expect(originalBookings).toEqual(copy);
   });
 });
+
+describe('Week 10 - Risk Regression Tests', () => {
+  test('R2 AC4: rejects booking when existing bookings contain corrupted NaN or invalid interval', () => {
+    const corruptedBookings = [{ start: Number.NaN, end: Number.NaN }];
+    const result = canBook({ start: 660, end: 720, now: 540, blocked: false, bookings: corruptedBookings });
+    expect(result).toBe(false);
+  });
+});
