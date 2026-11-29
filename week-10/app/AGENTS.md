@@ -5,7 +5,7 @@ anything, and follow it over any general habit of yours.
 
 ## Project
 
-A React + TypeScript page (Vite) that tells a student whether a single fictional campus room is free for a
+A React + TypeScript page (Vite) that tells a student whether one fictional room is free for a
 requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
 the tests are in `src/booking.test.ts`.
 
