@@ -103,12 +103,29 @@ function isValidExplanationText(text: unknown, input: ExplainInput): text is str
 
   const lower = trimmed.toLowerCase();
   if (input.isAvailable) {
-    if (lower.includes('unavailable') || lower.includes('not available')) return false;
+    if (/(?:unavailable|not available|cannot be booked|blocked|overlap)/.test(lower)) {
+      return false;
+    }
   } else {
-    if (/\bavailable\b/.test(lower) && !lower.includes('unavailable') && !lower.includes('not available')) {
+    const hasPositiveClaim =
+      (/\bavailable\b/.test(lower) && !/(?:unavailable|not available)/.test(lower)) ||
+      /\b(?:free to book|can be booked|ready to book)\b/.test(lower);
+    if (hasPositiveClaim) {
       return false;
     }
   }
+
+  const mentionedTimes = trimmed.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
+  const allowedTimes = new Set([input.start, input.end]);
+  for (const t of mentionedTimes) {
+    const normalized = t.length === 4 ? `0${t}` : t;
+    if (!allowedTimes.has(normalized) && !allowedTimes.has(t)) {
+      return false;
+    }
+  }
+
+  return true;
+}
 
   const mentionedTimes = trimmed.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
   const allowedTimes = new Set([input.start, input.end]);

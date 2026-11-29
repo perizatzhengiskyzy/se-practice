@@ -172,4 +172,23 @@ describe('Explain Availability Feature (E1-E9)', () => {
       'Room A-101 is unavailable from 11:00 to 12:00 because it overlaps an existing booking.',
     );
   });
+  
+  test('V2 F2: rejects synonym contradiction ("free to book") when isAvailable is false', async () => {
+    const synonymAdapter: ExplainAdapter = async () => ({
+      explanation: 'Room A-101 is free to book from 11:00 to 12:00.',
+    });
+    const res = await explainAvailability(
+      {
+        roomLabel: 'Room A-101',
+        start: '11:00',
+        end: '12:00',
+        isAvailable: false,
+        reasonCode: 'overlap',
+      },
+      synonymAdapter,
+    );
+    expect(res.explanation).toBe(
+      'Room A-101 is unavailable from 11:00 to 12:00 because it overlaps an existing booking.',
+    );
+  });
 });

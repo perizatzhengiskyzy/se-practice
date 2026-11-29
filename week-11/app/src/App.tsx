@@ -32,6 +32,13 @@ export default function App() {
 
   const room = ROOMS.find((r) => r.id === roomId)!;
 
+  function resetDecision() {
+    setResult(null);
+    setReasonCode(null);
+    setExplanation(null);
+    setError('');
+  }
+
   function check() {
     setResult(null);
     setReasonCode(null);
@@ -92,7 +99,7 @@ export default function App() {
       <div className="row">
         <label>
           Room
-          <select value={roomId} onChange={(e) => setRoomId(e.target.value)}>
+          <select value={roomId} onChange={(e) => { setRoomId(e.target.value); resetDecision(); }}>
             {ROOMS.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.name}
@@ -102,11 +109,11 @@ export default function App() {
         </label>
         <label>
           Current time
-          <input type="time" value={now} onChange={(e) => setNow(e.target.value)} />
+          <input type="time" value={now} onChange={(e) => { setNow(e.target.value); resetDecision(); }} />
         </label>
         <label>
           Start
-          <input type="time" value={start} onChange={(e) => setStart(e.target.value)} />
+          <input type="time" value={start} onChange={(e) => { setStart(e.target.value); resetDecision(); }} />
         </label>
         <label>
           End
@@ -114,14 +121,14 @@ export default function App() {
             type="time"
             value={end}
             disabled={endOfDay}
-            onChange={(e) => setEnd(e.target.value)}
+            onChange={(e) => { setEnd(e.target.value); resetDecision(); }}
           />
         </label>
         <label className="inline">
           <input
             type="checkbox"
             checked={endOfDay}
-            onChange={(e) => setEndOfDay(e.target.checked)}
+            onChange={(e) => { setEndOfDay(e.target.checked); resetDecision(); }}
           />{' '}
           Ends at 24:00
         </label>
@@ -129,7 +136,7 @@ export default function App() {
           <input
             type="checkbox"
             checked={blocked}
-            onChange={(e) => setBlocked(e.target.checked)}
+            onChange={(e) => { setBlocked(e.target.checked); resetDecision(); }}
           />{' '}
           Room blocked
         </label>
