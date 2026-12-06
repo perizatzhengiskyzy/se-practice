@@ -1,0 +1,51 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: Perizat Zhengiskyzy
+  student_id: 24B031038
+  group: CSCI-2208
+  github: perizatzhengiskyzy
+
+assistant:
+  tool: Gemini
+  model: not displayed
+
+project:
+  name: expense-splitter
+  language: python
+  origin: own
+  baseline_commit: 114cee9
+
+counts:
+  findings: 7
+  risks: 6
+  risks_confirmed: 5
+  exchanges: 3
+
+decision:
+  pattern: applied
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: cdca8d5
+  known_fails: []
+
+review_findings:
+  - "R1: splitter.py lines 26 and 41 used eval(weights_expr); test_R1_blocks_arbitrary_code_in_weights_expr failed before replacing with json.loads() - confirmed."
+  - "R2: splitter.py line 60 joined unsanitized filename with output_dir; test_R2_blocks_path_traversal_on_export failed before adding commonpath guard - confirmed."
+  - "Finding #6: AI claim of unpinned Flask dependency in requirements.txt was unsupported because project/ uses Python stdlib only."
+  - "Readiness row 1b: missing linter/type-checker config keeps agent readiness at Level 0 (3/4 = 75% < 80% rule)."
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
