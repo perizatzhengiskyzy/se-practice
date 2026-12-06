@@ -1,21 +1,31 @@
 """Core expense calculation and summary export logic."""
 
+from abc import ABC, abstractmethod
 import os
 
 
-def calculate_shares(total_amount, participants, mode="equal", weights_expr=None):
-    """Calculate each participant's share of an expense."""
-    if not participants:
-        raise ValueError("Participants list cannot be empty.")
+class SplitStrategy(ABC):
+    """Strategy interface for computing participant shares."""
 
-    if mode == "equal":
+    @abstractmethod
+    def split(self, total_amount, participants, weights_expr=None):
+        """Return a mapping of participant name to rounded share."""
+
+
+class EqualSplitStrategy(SplitStrategy):
+    """Splits total_amount equally across all participants."""
+
+    def split(self, total_amount, participants, weights_expr=None):
         share = round(total_amount / len(participants), 2)
         return {person: share for person in participants}
 
-    elif mode == "weighted":
+
+class WeightedSplitStrategy(SplitStrategy):
+    """Splits total_amount proportionally using numeric weights."""
+
+    def split(self, total_amount, participants, weights_expr=None):
         if not weights_expr:
             raise ValueError("weights_expr is required for weighted mode.")
-        # Evaluates a weight expression string like "[1, 2, 1]"
         weights = eval(weights_expr)
         if len(weights) != len(participants):
             raise ValueError("Weights count must match participants count.")
@@ -25,7 +35,11 @@ def calculate_shares(total_amount, participants, mode="equal", weights_expr=None
             for person, w in zip(participants, weights)
         }
 
-    elif mode == "percentage":
+
+class PercentageSplitStrategy(SplitStrategy):
+    """Splits total_amount according to explicit percentages summing to 100."""
+
+    def split(self, total_amount, participants, weights_expr=None):
         if not weights_expr:
             raise ValueError("weights_expr is required for percentage mode.")
         percentages = eval(weights_expr)
@@ -36,8 +50,22 @@ def calculate_shares(total_amount, participants, mode="equal", weights_expr=None
             for person, p in zip(participants, percentages)
         }
 
-    else:
+
+STRATEGIES = {
+    "equal": EqualSplitStrategy(),
+    "weighted": WeightedSplitStrategy(),
+    "percentage": PercentageSplitStrategy(),
+}
+
+
+def calculate_shares(total_amount, participants, mode="equal", weights_expr=None):
+    """Calculate each participant's share of an expense using a split strategy."""
+    if not participants:
+        raise ValueError("Participants list cannot be empty.")
+    strategy = STRATEGIES.get(mode)
+    if strategy is None:
         raise ValueError(f"Unsupported split mode: {mode}")
+    return strategy.split(total_amount, participants, weights_expr=weights_expr)
 
 
 def export_summary(filename, title, shares, output_dir="exports"):
