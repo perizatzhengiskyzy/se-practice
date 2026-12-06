@@ -1,0 +1,48 @@
+schema: 1
+week: "12"
+
+student:
+  name: Perizat Zhengiskyzy
+  student_id: 24B031038
+  github: perizatzhengiskyzy
+
+assistant:
+  tool: Gemini
+  model: not displayed
+
+project:
+  starting_point: week-11
+  baseline_commit: 78a7143
+  language: ts
+  lowcode_builder: Google Sheets
+  lowcode_plan: free (Personal Google Account)
+
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 3
+
+decision:
+  recommended: code-based
+
+checker:
+  pass: 18
+  fail: 0
+  error: 0
+  commit: 05901c1
+  known_fails: []
+
+review_findings:
+  - "T7 (13:00, 60 min touching B2 at 14:00): both builds returned available by using strict < and > boundary comparisons."
+  - "T8 (booking immutability): FIXED_BOOKINGS in booking.ts and range A11:C12 in Google Sheets remained unchanged after running T1-T7."
+  - "SC3 (overlap rule): Google Sheets required hardcoding B1 (row 11) and B2 (row 12) in cell B16 with localized Russian function names (ЕСЛИ, ВРЕМЗНАЧ)."
+  - "Reason code invalid_time: both builds safely rejected malformed and XSS inputs (abc, -5, <img src=x onerror=alert(1)>) without script execution."
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
