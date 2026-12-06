@@ -122,3 +122,55 @@ describe('Week 10 - Risk Regression Tests', () => {
     expect(result).toBe(false);
   });
 });
+import { evaluateContract, FIXED_BOOKINGS } from './booking';
+
+describe('Week 12 - Common Contract T1-T8', () => {
+  test('T1: 11:30, 60 min -> available', () => {
+    const res = evaluateContract({ start: '11:30', durationMinutes: 60, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(true);
+    expect(res.reasonCode).toBe('available');
+  });
+
+  test('T2: 10:30, 60 min -> overlap with B1', () => {
+    const res = evaluateContract({ start: '10:30', durationMinutes: 60, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('overlap');
+  });
+
+  test('T3: 11:30, 60 min, blocked = yes -> room_blocked', () => {
+    const res = evaluateContract({ start: '11:30', durationMinutes: 60, roomBlocked: 'yes', now: '09:00' });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('room_blocked');
+  });
+
+  test('T4: 11:30, 0 min -> invalid_time', () => {
+    const res = evaluateContract({ start: '11:30', durationMinutes: 0, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('invalid_time');
+  });
+
+  test('T5: 11:30, 121 min -> too_long', () => {
+    const res = evaluateContract({ start: '11:30', durationMinutes: 121, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('too_long');
+  });
+
+  test('T6: 08:00, 30 min -> past_time', () => {
+    const res = evaluateContract({ start: '08:00', durationMinutes: 30, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('past_time');
+  });
+
+  test('T7: 13:00, 60 min (touches B2 at 14:00) -> available', () => {
+    const res = evaluateContract({ start: '13:00', durationMinutes: 60, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(true);
+    expect(res.reasonCode).toBe('available');
+  });
+
+  test('T8: bookings remain unchanged after T1-T7', () => {
+    expect(FIXED_BOOKINGS).toEqual([
+      { id: 'B1', start: 600, end: 660 },
+      { id: 'B2', start: 840, end: 900 },
+    ]);
+  });
+});
