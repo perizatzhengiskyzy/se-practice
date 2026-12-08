@@ -171,29 +171,35 @@ Visitors contact me through an interactive client-side Contact form combined wit
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/ (index.html — Single-Page Portfolio with Dynamic i18n: ?lang=kk | ru | en)
+├── #about      — Hero & Academic Profile (Perizat Zhengiskyzy, KBTU CSCI-2208)
+├── #skills     — Categorized Technical Skills (Languages, Web, CS Foundations)
+├── #projects   — Filterable Portfolio (Personal Finance Tracker, Language Telegram Bot, KBTU Labs)
+├── #contact    — Safe Validated Contact Form & Direct GitHub Link
+└── footer      — Privacy Notice, Language Quick-Switch & Copyright
+
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop |design/wireframe-desktop.svg |
+| Mobile |design/wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | design/sequence-diagram.mmd |
+| Structure | component | design/component-diagram.mmd |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Single-page semantic HTML5 document (index.html) divided into modular <section> blocks (#about, #skills, #projects, #contact) styled via styles.css and controlled by app.js. |
+| Navigation | Sticky top <header> with smooth-scroll anchor links on desktop (>= 768px) that collapses into an accessible ARIA hamburger drawer on mobile (< 768px). |
+| Language switching | Client-side JSON dictionary engine (lang/kk.json, lang/ru.json, lang/en.json) bound via data-i18n attributes; switching updates DOM text, <title>, <meta name="description">, and <html lang> in place without reloading or losing scroll position. |
+| Storage | Static UTF-8 JSON files for translations plus browser localStorage (preferred_lang) to remember the visitor's chosen language across visits, requiring zero server-side database. |
 
 ### 4.4 Design decisions
 
@@ -201,8 +207,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Vanilla HTML5/CSS3/ES6+ with JSON i18n dictionaries | Separate static HTML pages per language (index-kk.html, index-ru.html, index-en.html) |Requires writing a lightweight JS DOM-binding script, but eliminates 3x HTML markup duplication and keeps the user at their exact scroll position when switching languages. |
+| 2 | Client-side validated contact form with safe mailto/preview workflow |Third-party form backend API (Formspree / EmailJS with API keys) or PHP mail script | Does not send background server emails automatically, but guarantees zero exposed API keys in GitHub and avoids InfinityFree PHP mail() spam blocks. |
+| 3 | Inline SVG icons and custom geometric SVG avatar | Heavy raster PNG photos and external icon CDN bundles | Simpler visual aesthetic than photography, but keeps total site size under 100 KB, prevents broken external CDN dependencies, and guarantees crisp scaling on Retina screens. |
 
 ### 4.5 Reused components
 
@@ -211,8 +218,8 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
-
+|Lucide Icons (inline SVG paths for GitHub, Globe, Mail, Menu, External Link)  | Navigation header, project cards, and footer links in site/index.html | ISC Licence |
+|System UI font stack (system-ui, -apple-system, Segoe UI, Roboto, sans-serif) |Global typography in site/styles.css with full Kazakh Cyrillic glyph support |  Built-in OS fonts (No external licence required) |
 ---
 
 ## 5. Task 4 — vibe-coded implementation
