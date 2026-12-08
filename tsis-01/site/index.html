@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perizat Zhengiskyzy — Personal Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#about" class="logo">Perizat.dev</a>
+      <nav id="nav-links" class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" data-lang="kk">KK</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en" class="active">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero container">
+      <h1>Perizat Zhengiskyzy</h1>
+      <p class="subtitle">Computer Science Student at KBTU (Group CSCI-2208) | Software Engineering &amp; Cybersecurity</p>
+      <p class="bio">
+        I am a Computer Science student in Almaty, Kazakhstan, building practical software tools and exploring cybersecurity.
+        My experience spans Python backend development, Telegram bots, object-oriented design, and algorithms.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn primary">Explore Projects</a>
+        <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub Profile</a>
+      </div>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">JavaScript (ES6+)</span>
+        <span class="skill-tag">HTML5 &amp; CSS3</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">OOP &amp; Design Patterns</span>
+        <span class="skill-tag">Algorithms &amp; Data Structures</span>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2>Featured Projects</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <h3>Personal Finance Tracker</h3>
+          <p>Application for tracking daily expenses, categorizing budgets, and analyzing spending habits with clean data summaries.</p>
+          <p class="stack">Stack: Python, Data Analytics, Git</p>
+          <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+
+        <article class="card">
+          <h3>Language Learning Telegram Bot</h3>
+          <p>Interactive Telegram bot designed to help learners practice vocabulary, daily phrases, and spaced-repetition quizzes.</p>
+          <p class="stack">Stack: Python, Telegram Bot API</p>
+          <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+
+        <article class="card">
+          <h3>KBTU CS Coursework Labs</h3>
+          <p>Collection of university laboratory works covering Object-Oriented Programming (OOP), Programming Principles II (PP2), Web Development, and Algorithms &amp; Data Structures (ADS).</p>
+          <p class="stack">Stack: C++, Java, Python, HTML/CSS/JS</p>
+          <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer">View Repositories</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact Me</h2>
+      <form id="contact-form" class="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required placeholder="Write your message..."></textarea>
+
+        <button type="submit" class="btn primary">Send Message</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Perizat Zhengiskyzy &middot; KBTU CSCI-2208 &middot; <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
