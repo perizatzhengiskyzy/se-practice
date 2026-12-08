@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Perizat Zhengiskyzy, Computer Science student at KBTU (CSCI-2208).">
+  <title>Perizat Zhengiskyzy — Software Engineering &amp; Cybersecurity Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#about" class="logo">
+        <svg class="bow-icon" width="22" height="16" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+          <path d="M18 12C13 5 4 3 3 9C2 15 11 16 18 12Z" fill="#f7cad6" stroke="#3b5984" stroke-width="1.6"/>
+          <path d="M18 12C23 5 32 3 33 9C34 15 25 16 18 12Z" fill="#f7cad6" stroke="#3b5984" stroke-width="1.6"/>
+          <path d="M16 13L11 22M20 13L25 22" stroke="#3b5984" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="18" cy="12" r="2.8" fill="#dbeafe" stroke="#3b5984" stroke-width="1.6"/>
+        </svg>
+        <span>Perizat<span class="logo-accent">.dev</span></span>
+      </a>
+
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" data-lang="kk" aria-pressed="false">KK</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Switch theme">
+          ✦
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero container">
+      <div class="stationery-sheet hero-frame">
+        <div class="corner-star top-left" aria-hidden="true">✦</div>
+        <div class="corner-star top-right" aria-hidden="true">✦</div>
+
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="badge" data-i18n="hero.badge">KBTU · Group CSCI-2208 · Almaty</span>
+            <h1 data-i18n="hero.name">Perizat Zhengiskyzy</h1>
+            <p class="subtitle" data-i18n="hero.role">Computer Science Student · Software Engineering &amp; Cybersecurity</p>
+            <p class="bio" data-i18n="hero.bio">
+              I build practical software solutions, telegram automation bots, and analytical tools while studying Computer Science at Kazakh-British Technical University. Focused on clean architecture, secure coding, and continuous growth.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn primary" data-i18n="hero.ctaProjects">View Projects</a>
+              <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer" class="btn secondary" data-i18n="hero.ctaGithub">GitHub Profile</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <svg viewBox="0 0 260 270" class="avatar-svg" role="img" aria-label="Vintage stationery monogram frame for Perizat Zhengiskyzy">
+              <defs>
+                <linearGradient id="pastelCard" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#dbeafe"/>
+                  <stop offset="55%" stop-color="#fffdf9"/>
+                  <stop offset="100%" stop-color="#fce7f3"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer stationery frame -->
+              <rect x="18" y="24" width="224" height="224" rx="34" fill="url(#pastelCard)" stroke="#8ab4e8" stroke-width="2"/>
+              <rect x="28" y="34" width="204" height="204" rx="26" fill="none" stroke="#eab4c8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <!-- Top ribbon bow accent -->
+              <path d="M130 24C121 11 104 8 102 18C100 28 117 30 130 24Z" fill="#f9cbd9" stroke="#35507a" stroke-width="1.8"/>
+              <path d="M130 24C139 11 156 8 158 18C160 28 143 30 130 24Z" fill="#f9cbd9" stroke="#35507a" stroke-width="1.8"/>
+              <path d="M126 26L117 42M134 26L143 42" stroke="#35507a" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="130" cy="24" r="4" fill="#dbeafe" stroke="#35507a" stroke-width="1.8"/>
+              <!-- Sparkle details -->
+              <text x="54" y="72" fill="#8ab4e8" font-size="16">✦</text>
+              <text x="196" y="210" fill="#e598b2" font-size="16">✦</text>
+              <!-- Monogram -->
+              <text x="130" y="148" text-anchor="middle" fill="#1e2d4d" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" letter-spacing="3">PZ</text>
+              <line x1="78" y1="164" x2="182" y2="164" stroke="#9ec2ec" stroke-width="1.5"/>
+              <text x="130" y="188" text-anchor="middle" fill="#46628d" font-family="Georgia, serif" font-style="italic" font-size="14">CSCI-2208 · KBTU</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider container" aria-hidden="true">
+      <span></span><i>✦ ❀ ✦</i><span></span>
+    </div>
+
+    <section id="skills" class="section container">
+      <div class="section-head">
+        <span class="script-kicker" aria-hidden="true">Curriculum &amp; Craft</span>
+        <h2 data-i18n="skills.title">Technical Skills</h2>
+        <p class="section-sub" data-i18n="skills.subtitle">Core programming languages, web technologies, and computer science foundations</p>
+      </div>
+
+      <div class="skills-categories">
+        <div class="skill-box">
+          <h3 data-i18n="skills.catLang">Languages</h3>
+          <div class="skills-grid">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-i18n="skills.catWeb">Web &amp; Tools</h3>
+          <div class="skills-grid">
+            <span class="skill-tag">HTML5 &amp; CSS3</span>
+            <span class="skill-tag">Git &amp; GitHub</span>
+            <span class="skill-tag">Telegram Bot API</span>
+            <span class="skill-tag">REST &amp; JSON</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-i18n="skills.catCore">CS Foundations</h3>
+          <div class="skills-grid">
+            <span class="skill-tag">OOP &amp; Design Patterns</span>
+            <span class="skill-tag">Algorithms &amp; Data Structures</span>
+            <span class="skill-tag">Differential Equations</span>
+            <span class="skill-tag">Cybersecurity Basics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider container" aria-hidden="true">
+      <span></span><i>✦ ❀ ✦</i><span></span>
+    </div>
+
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <span class="script-kicker" aria-hidden="true">Curated Archive</span>
+        <h2 data-i18n="projects.title">Featured Projects</h2>
+        <p class="section-sub" data-i18n="projects.subtitle">Personal applications and university software engineering repositories</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn active" data-filter="all" data-i18n="projects.filterAll">All Projects</button>
+        <button type="button" class="filter-btn" data-filter="personal" data-i18n="projects.filterPersonal">Personal Apps</button>
+        <button type="button" class="filter-btn" data-filter="labs" data-i18n="projects.filterLabs">KBTU Labs</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card" data-category="personal">
+          <div class="card-top-row">
+            <span class="card-badge" data-i18n="projects.p1Badge">Personal App</span>
+            <span class="card-star" aria-hidden="true">✦</span>
+          </div>
+          <h3 data-i18n="projects.p1Title">Personal Finance Tracker</h3>
+          <p data-i18n="projects.p1Desc">Expense and budget management application with category breakdowns, spending analytics, and structured financial summaries.</p>
+          <p class="stack">Python · Data Analytics · Git</p>
+          <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer" data-i18n="projects.repoLink">Open on GitHub →</a>
+        </article>
+
+        <article class="card" data-category="personal">
+          <div class="card-top-row">
+            <span class="card-badge" data-i18n="projects.p2Badge">Personal App</span>
+            <span class="card-star" aria-hidden="true">✦</span>
+          </div>
+          <h3 data-i18n="projects.p2Title">Language Learning Telegram Bot</h3>
+          <p data-i18n="projects.p2Desc">Interactive Telegram bot for daily vocabulary training, bilingual flashcards, and spaced-repetition quizzes.</p>
+          <p class="stack">Python · Telegram Bot API · JSON</p>
+          <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer" data-i18n="projects.repoLink">Open on GitHub →</a>
+        </article>
+
+        <article class="card" data-category="labs">
+          <div class="card-top-row">
+            <span class="card-badge" data-i18n="projects.p3Badge">University Labs</span>
+            <span class="card-star" aria-hidden="true">✦</span>
+          </div>
+          <h3 data-i18n="projects.p3Title">KBTU Computer Science Labs</h3>
+          <p data-i18n="projects.p3Desc">Structured coursework repositories covering Object-Oriented Programming (OOP), Programming Principles II (PP2), Web Development, and Algorithms &amp; Data Structures (ADS).</p>
+          <p class="stack">C++ · Java · Python · HTML/CSS/JS</p>
+          <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer" data-i18n="projects.repoLink">Open on GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="ornament-divider container" aria-hidden="true">
+      <span></span><i>✦ ❀ ✦</i><span></span>
+    </div>
+
+    <section id="contact" class="section container">
+      <div class="contact-wrapper">
+        <div class="section-head">
+          <span class="script-kicker" aria-hidden="true">Correspondence</span>
+          <h2 data-i18n="contact.title">Get in Touch</h2>
+          <p class="section-sub" data-i18n="contact.subtitle">Have an internship opportunity or project collaboration? Send a message safely.</p>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field-group">
+            <label for="name" data-i18n="contact.nameLabel">Your Name</label>
+            <input type="text" id="name" name="name" required data-i18n-placeholder="contact.namePlaceholder" placeholder="Enter your name">
+            <span id="err-name" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="email" data-i18n="contact.emailLabel">Email Address</label>
+            <input type="email" id="email" name="email" required data-i18n-placeholder="contact.emailPlaceholder" placeholder="name@example.com">
+            <span id="err-email" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="message" data-i18n="contact.msgLabel">Message</label>
+            <textarea id="message" name="message" rows="4" required data-i18n-placeholder="contact.msgPlaceholder" placeholder="Write your message here..."></textarea>
+            <span id="err-message" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn primary" data-i18n="contact.submitBtn">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p data-i18n="footer.copy">&copy; 2026 Perizat Zhengiskyzy &middot; KBTU CSCI-2208 &middot; Privacy-first portfolio</p>
+      <a href="https://github.com/perizatzhengiskyzy" target="_blank" rel="noopener noreferrer">github.com/perizatzhengiskyzy</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

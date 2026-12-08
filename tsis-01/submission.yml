@@ -1,0 +1,52 @@
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: Perizat Zhengiskyzy
+  student_id: 24B031038
+  group: CSCI-2208
+  github: perizatzhengiskyzy
+
+assistant:
+  tool: Google Gemini
+  model: Gemini 3 Flash
+
+site:
+  url: https://perizat-dev.rf.gd
+  final_commit: 19711ff
+  release_tag: tsis-01-release
+  launch_date: 2026-12-08
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 12
+  tests_passed: 12
+  exchanges: 6
+
+checker:
+  pass: 26
+  fail: 0
+  error: 0
+  commit: 19711ff
+  known_fails: []
+
+review_findings:
+  - "NFR-03: Added aria-pressed to KK/RU/EN buttons and aria-expanded to #menu-toggle in site/index.html and site/app.js - accepted"
+  - "NFR-05: Enforced rel='noopener noreferrer' on external GitHub links and textContent sanitization in site/app.js (T-10) - accepted"
+  - "NFR-07: Created site/README.md and site/AGENTS.md covering scope, commands, conventions, and AC-01..AC-06 - accepted"
+  - "AC-01: Replaced external CDN image suggestion with self-contained inline SVG monogram in site/index.html - corrected"
+  - "NFR-04: Rejected embedding third-party EmailJS client API keys in site/app.js to preserve zero-secrets policy - rejected"
+
+honesty:
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: yes
+  runs_unedited: yes
+  ai_usage_disclosed: yes

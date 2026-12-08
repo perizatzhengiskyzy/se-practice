@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as DOM / HTML View
+    participant I18n as i18n Engine (app.js)
+    participant Dict as lang/*.json (kk, ru, en)
+    participant Validator as Form Validator
+
+    Visitor->>UI: Opens portfolio URL (https://perizat-dev.infinityfreeapp.com)
+    UI->>I18n: DOMContentLoaded (default lang="en")
+    I18n->>Dict: fetch("lang/en.json")
+    Dict-->>I18n: UTF-8 JSON dictionary
+    I18n-->>UI: Populate [data-i18n] nodes & <title>
+
+    Visitor->>UI: Clicks language button ("KK" or "RU")
+    UI->>I18n: setLanguage("kk")
+    I18n->>Dict: fetch("lang/kk.json")
+    Dict-->>I18n: Kazakh UTF-8 strings
+    I18n-->>UI: Update text, buttons, meta & html[lang="kk"] (preserve scroll)
+
+    Visitor->>UI: Submits Contact form (name, email, message)
+    UI->>Validator: validateForm(formData, activeLang)
+    alt Invalid input
+        Validator-->>UI: Render localized error messages
+    else Valid input
+        Validator-->>UI: Sanitize text & show localized confirmation
+    end
