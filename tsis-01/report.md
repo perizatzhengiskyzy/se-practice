@@ -231,7 +231,7 @@ is none.
 The exact initial prompt:
 
 ```text
-(paste here)
+Build a clean, responsive personal portfolio website in semantic HTML5, CSS3, and vanilla JavaScript for Perizat Zhengiskyzy, a Computer Science student in group CSCI-2208 at KBTU in Almaty, Kazakhstan. Include a sticky navigation bar with KK, RU, and EN language buttons, an About section highlighting software engineering and cybersecurity interests, a Technical Skills section (Python, C++, Java, JavaScript, HTML5/CSS3, Git/GitHub, OOP, ADS), a Featured Projects section showcasing a Personal Finance Tracker, a Language Learning Telegram Bot, and KBTU CS coursework repositories (OOP, PP2, Web Development, ADS) linking to [https://github.com/perizatzhengiskyzy](https://github.com/perizatzhengiskyzy), and a validated Contact form. Do not include any student ID, phone number, home address, or external paid APIs.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -241,11 +241,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Inspected site/index.html, site/styles.css, and site/app.js manually; found non-functional language switcher buttons without i18n bindings and a basic mobile media query that hid .nav-links without a toggle button. Replaced with a complete JSON i18n loader and accessible mobile hamburger menu in CP4. |
+| Placeholder text |  Searched all markup and script files for Lorem, placeholder, TODO, and dummy URLs; replaced generic form placeholder strings with localized dictionary keys in lang/kk.json, lang/ru.json, and lang/en.json. |
+| Fabricated claims |Audited all biography and project descriptions line by line against real coursework and GitHub repositories; none found (only truthful KBTU CSCI-2208 details and real projects were generated). |
+| Exposed secrets |  Scanned all files in site/ for API key patterns (sk-, AIza, ghp_), student ID regex \d{2}[A-Za-z]\d{6}, and phone numbers; none found. |
+| Unnecessary packages |Checked site/ directory tree for node_modules, package-lock.json, or unused CSS/JS libraries; none found (zero-dependency vanilla HTML/CSS/JS architecture). |
 
 ---
 
