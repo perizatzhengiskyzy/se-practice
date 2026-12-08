@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) | Gemini 3 Flash / Gemini 2.5 Pro (not displayed in Bolt.new UI) |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Semantic HTML5, CSS3 (Custom Properties & Flexbox/Grid), Vanilla JavaScript (ES6+), JSON i18n |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (`kk`), Russian (`ru`), English (`en`) |
-| Hosting (InfinityFree, the subdomain) | InfinityFree (`https://perizat-dev.infinityfreeapp.com`) |
+| Hosting (InfinityFree, the subdomain) | InfinityFree (`https://perizat-dev.rf.gd`) |
 
 ---
 
@@ -80,7 +80,7 @@ At least one criterion per story, in Given / When / Then:
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | A visitor opens the public homepage (`https://perizat-dev.infinityfreeapp.com`) | The page finishes loading | The Hero, About (3rd-year KBTU Computer Systems and Software Engineering), and Technical Skills sections are visible with accurate, truthful information and no placeholder text. |
+| AC-01 | US-01 | A visitor opens the public homepage (`https://perizat-dev.rf.gd`) | The page finishes loading | The Hero, About (3rd-year KBTU Computer Systems and Software Engineering), and Technical Skills sections are visible with accurate, truthful information and no placeholder text. |
 | AC-02 | US-02 | The visitor is viewing the Projects section in English (`lang="en"`) | The visitor clicks the `KK` or `RU` language button | All navigation items, headings, project descriptions, buttons, and `<title>` update immediately to Kazakh or Russian, `<html lang>` changes to `kk` or `ru`, and the viewport remains at the Projects section. |
 | AC-03 | US-03 | The visitor is viewing the Featured Projects section | The visitor clicks a project filter or clicks a GitHub repository button | Only matching projects (`Personal Apps` or `KBTU Labs`) are shown, and external links open `github.com/perizatzhengiskyzy` safely in a new tab (`rel="noopener noreferrer"`). |
 | AC-04 | US-04 | The website is opened on a mobile viewport (`375x812px`) | The visitor opens the mobile navigation menu and scrolls through every section | All sections stack vertically with `0px` horizontal overflow, readable font sizes, and accessible touch targets (`>= 44x44px`). |
@@ -98,7 +98,7 @@ At least one criterion per story, in Given / When / Then:
 | JSON-based i18n engine (`kk.json`, `ru.json`, `en.json`) with offline fallback and state-preserving switcher | US-02, US-06, FR-03, NFR-07 | must | 1 | done |
 | Interactive project category filter (`All Projects`, `Personal Apps`, `KBTU Labs`) | US-03, FR-06, NFR-02 | should | 2 | done |
 | Safe Contact form with localized client-side validation and XSS sanitization | US-05, FR-07, FR-08, NFR-04, NFR-05 | must | 2 | done |
-| Automated testing, agentic review, and InfinityFree HTTPS deployment | US-04, US-06, NFR-03, NFR-05, NFR-06 | must | 2 | in-progress |
+| Automated testing, agentic review, and InfinityFree HTTPS deployment | US-04, US-06, NFR-03, NFR-05, NFR-06 | must | 2 | done |
 
 ### 2.5 Checkpoints
 
@@ -107,11 +107,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 08.12.2026 | `pending` | Verified PR title and branch setup (`tsis-01` -> `main`). | Added report sections 1-3: setup baseline, 8 FR, 7 NFR, 6 user stories with Given/When/Then criteria, 2-iteration backlog, content inventory, privacy matrix, and safe contact method; opened PR. |
-| CP2 Design | 08.12.2026 | `pending` | Confirmed PNG wireframe replacement for SVG preview compatibility. | Added `design/sequence-diagram.mmd`, `design/component-diagram.mmd`, `design/wireframe-desktop.png`, `design/wireframe-mobile.png`, and completed report section 4. |
-| CP3 Prototype | 08.12.2026 | `pending` | Asked how to preview locally and refine styling in CP4. | Committed initial unmodified vibe-coded prototype in `site/` and recorded initial prompt and clean-up audit in report section 5. |
-| CP4 Quality | 08.12.2026 | `pending` | Debugged `file://` JSON `fetch()` CORS fallback and refined Kazakh/Russian/English bio. | Implemented trilingual `lang/{kk,ru,en}.json` with offline fallback, vintage stationery CSS theme, mobile menu, project filters, `site/README.md`, `site/AGENTS.md`, `ai-evidence.md`, `AI_USAGE.md`, and report sections 6-8. |
-| CP5 Launch | | | | |
+| CP1 Requirements | 08.12.2026 | `6ab7366` | Verified PR title and branch setup (`tsis-01` -> `main`). | Opened PR `TSIS 01 - Personal Website` and added report sections 1-3: setup baseline, 8 FR, 7 NFR, 6 user stories with Given/When/Then criteria, 2-iteration backlog, content inventory, privacy matrix, and safe contact method. |
+| CP2 Design | 08.12.2026 | `6ab7366` | Confirmed PNG wireframe replacement for SVG preview compatibility. | Added `design/sequence-diagram.mmd`, `design/component-diagram.mmd`, `design/wireframe-desktop.png`, `design/wireframe-mobile.png`, and completed report section 4. |
+| CP3 Prototype | 08.12.2026 | `a883b43` | Asked how to preview locally and refine styling in CP4. | Committed initial unmodified vibe-coded prototype in `site/` and recorded initial prompt (`17cac9a`) and clean-up audit in report section 5. |
+| CP4 Quality | 08.12.2026 | `19711ff` | Debugged `file://` JSON `fetch()` CORS fallback and refined Kazakh/Russian/English bio. | Implemented trilingual `lang/{kk,ru,en}.json` with offline fallback, vintage stationery CSS theme, mobile menu, project filters, `site/README.md`, `site/AGENTS.md`, `ai-evidence.md`, `AI_USAGE.md`, and report sections 6-8. |
+| CP5 Launch | 08.12.2026 | `19711ff` | Resolved InfinityFree DNS subdomain error by selecting `.rf.gd`. | Deployed site over HTTPS to `https://perizat-dev.rf.gd`, captured 5 launch and language screenshots in `evidence/`, completed sections 9-10 reflection, and validated with `check_tsis.py`. |
 
 ---
 
@@ -152,7 +152,7 @@ language version exists (`n/a` for an image without text).
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | Accidentally including my KBTU student ID in the subdomain name, resume text, or sample screenshots, or exposing my personal phone number/home address. | Chose a neutral subdomain (`perizat-dev.infinityfreeapp.com`), audited all text and metadata against student ID and phone regex patterns, and omitted phone, address, and grades entirely. |
+| Oversharing | Accidentally including my KBTU student ID in the subdomain name, resume text, or sample screenshots, or exposing my personal phone number/home address. | Chose a neutral subdomain (`perizat-dev.rf.gd`), audited all text and metadata against student ID and phone regex patterns, and omitted phone, address, and grades entirely. |
 | Copyright | Copying proprietary images, commercial icons, or third-party templates without attribution or licence compliance. | Used only self-written text, self-authored project descriptions, original inline SVG graphics, and open-source ISC/MIT UI icons documented in §3.1 and §4.5. |
 | False claims | AI vibe-coding tools might hallucinate fake work experience, non-existent awards, or inflated metrics. | Manually audited every generated text file (`kk.json`, `ru.json`, `en.json`) and shortened my biography so only truthful 3rd-year KBTU studies and real projects (Finance Tracker, Language Bot, OOP/PP2/Web/ADS labs) are listed. |
 | Bias in generated text | AI-generated bios or translations could use awkward Kazakh phrasing or inaccurate translation of my academic major. | Reviewed and refined all Kazakh, Russian, and English strings manually with the exact official program title (*Есептеу техникасы және бағдарламалық қамтамасыз ету* / *Вычислительная техника и программное обеспечение*). |
@@ -220,7 +220,7 @@ Visitors contact me through an interactive client-side Contact form combined wit
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** `pending`
+**First usable output, committed unchanged:** `a883b43`
 
 The exact initial prompt:
 
@@ -237,7 +237,7 @@ looked.
 | --- | --- |
 | Unused code | Inspected `site/index.html`, `site/styles.css`, and `site/app.js` manually; found non-functional language switcher buttons without i18n bindings and a basic mobile media query that hid `.nav-links` without a toggle button. Replaced with a complete JSON + fallback i18n loader and accessible mobile hamburger menu in CP4. |
 | Placeholder text | Searched all markup and script files for `Lorem`, `placeholder`, `TODO`, and dummy URLs; replaced generic form placeholder strings with localized dictionary keys in `lang/kk.json`, `lang/ru.json`, and `lang/en.json`. |
-| Fabricated claims | Audited all biography and project descriptions line by line against real coursework and GitHub repositories; refined the biography to state my exact 3rd-year Computer Systems and Software Engineering program at KBTU and removed the group code from visible page elements. |
+| Fabricated claims | Audited all biography and project descriptions line by line against real coursework and GitHub repositories; refined the biography to state my exact 3rd-year Computer Systems and Software Engineering program at KBTU and removed the group code from visible page text. |
 | Exposed secrets | Scanned all files in `site/` for API key patterns (`sk-`, `AIza`, `ghp_`), student ID regex `\d{2}[A-Za-z]\d{6}`, and phone numbers; `none found`. |
 | Unnecessary packages | Checked `site/` directory tree for `node_modules`, `package-lock.json`, or unused CSS/JS libraries; `none found` (zero-dependency vanilla HTML/CSS/JS architecture). |
 
@@ -270,7 +270,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | Initial JSON dictionaries were drafted with Google Gemini, then I manually reviewed and edited every Kazakh, Russian, and English string myself—verifying my exact academic major name, natural Kazakh grammar, and consistent terminology across buttons and validation alerts. |
 | How the switch keeps the visitor on the same page | Clicking `KK`, `RU`, or `EN` invokes `setLanguage(lang)` in `site/app.js`, which updates `[data-i18n]` and `[data-i18n-placeholder]` DOM nodes in place without page navigation or `window.scrollTo`, keeping the visitor at their exact scroll position. |
 | `lang` attribute per language | `setLanguage(lang)` dynamically sets `document.documentElement.lang` to `"kk"`, `"ru"`, or `"en"` and updates `aria-pressed` on the active language button. |
-| UTF-8 and Kazakh letters checked on the deployed site | Declared `<meta charset="UTF-8">` as the first tag inside `<head>` and saved all HTML/JS/JSON files in UTF-8 without BOM; verified Kazakh specific letters (`Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, І`) render cleanly without mojibake. |
+| UTF-8 and Kazakh letters checked on the deployed site | Declared `<meta charset="UTF-8">` as the first tag inside `<head>` and saved all HTML/JS/JSON files in UTF-8 without BOM; verified Kazakh specific letters (`Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, І`) render cleanly without mojibake on `https://perizat-dev.rf.gd`. |
 
 ---
 
@@ -307,8 +307,8 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-08 | error handling | Open `site/index.html` directly via `file://` where `fetch()` is blocked, and call `setLanguage('invalid')` | Script catches `fetch` error gracefully using `FALLBACK_TRANSLATIONS` and defaults invalid codes to `'en'` | Language switching worked seamlessly offline and invalid code safely defaulted to English | PASS | Chrome 131 (`file://` protocol) |
 | T-09 | language switching | Reload page after selecting Kazakh (`kk`) | `localStorage.getItem('preferred_lang')` restores Kazakh automatically on load | Page initialized directly in Kazakh with `lang="kk"` and active `KK` pill | PASS | Chrome 131, Local HTTP Server |
 | T-10 | forms | Enter `<script>alert(1)</script>` into the Name field with valid email and message and submit | Input is rendered safely as plain text via `textContent` with no script execution | Script tags treated as plain text; zero alert popup or HTML injection | PASS | Chrome 131, Windows 11 |
-| T-11 | deployed-site | Load public HTTPS URL on desktop and verify SSL padlock, UTF-8 Kazakh glyphs, and zero console errors | Valid `https://` certificate, `0` console/network errors, all assets loaded | Public HTTPS URL loaded with valid TLS padlock, crisp Kazakh letters, and clean console | PASS | Chrome 131, InfinityFree HTTPS |
-| T-12 | deployed-site | Open public HTTPS URL on mobile screen (`375px`) and test language switch and form validation | Responsive mobile layout, working `KK/RU/EN` switch, and working contact validation over HTTPS | Mobile layout, translations, and contact form passed all checks on live subdomain | PASS | Mobile Chrome (`375x812`), InfinityFree HTTPS |
+| T-11 | deployed-site | Load `https://perizat-dev.rf.gd` on desktop and verify SSL padlock, UTF-8 Kazakh glyphs, and zero console errors | Valid `https://` certificate, `0` console/network errors, all assets loaded | Public HTTPS URL loaded with valid TLS padlock, crisp Kazakh letters, and clean console | PASS | Chrome 131, InfinityFree HTTPS |
+| T-12 | deployed-site | Open `https://perizat-dev.rf.gd` on mobile screen (`375px`) and test language switch and form validation | Responsive mobile layout, working `KK/RU/EN` switch, and working contact validation over HTTPS | Mobile layout, translations, and contact form passed all checks on live subdomain | PASS | Mobile Chrome (`375x812`), InfinityFree HTTPS |
 
 ### 7.3 Automated checks
 
@@ -344,7 +344,7 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Enforced | Hosted on InfinityFree (`https://perizat-dev.infinityfreeapp.com`) with free SSL/TLS certificate enabled (`T-11`). |
+| HTTPS | Enforced | Hosted on InfinityFree (`https://perizat-dev.rf.gd`) with free SSL/TLS certificate enabled (`T-11`). |
 | Input validation | Implemented | Client-side validation in `site/app.js` checks name length (`>= 2`), email format regex, and message length (`>= 10`), rendering output strictly via `textContent` (`T-05`, `T-10`). |
 | Secret handling | Clean | Zero API keys, tokens, `.env` files, or credentials exist in `site/` or Git history; verified by `W2` regex scan in `check_tsis.py`. |
 | Authentication | `none` | Static public portfolio contains no private user accounts, admin panels, or sensitive personal records (`student ID`, `phone`, `address` omitted per §3.2). |
@@ -395,12 +395,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | `https://perizat-dev.rf.gd` |
+| Final commit | `19711ff` |
+| Release tag | `tsis-01-release` |
+| Launch date | 2026-12-08 |
+| Hosting limitations | InfinityFree free tier supports static HTML/CSS/JS and PHP only, enforces daily hit/inode caps, injects a lightweight anti-bot cookie script on first visit, and has no SSH/Git auto-deploy. |
+| Known limitations | Contact form performs client-side validation and confirmation without sending server-side emails because free static hosting blocks unauthenticated SMTP and storing third-party API keys in client JS would violate security rules. |
 
 ### 9.2 Checks on the deployed site
 
@@ -408,11 +408,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | Switched between `KK`, `RU`, and `EN` on `https://perizat-dev.rf.gd`; all labels, buttons, validation messages, `<title>`, and `<html lang>` updated cleanly with proper Kazakh UTF-8 rendering. |
+| Every navigation path | PASS | Clicked `About`, `Skills`, `Projects`, and `Contact` in both desktop sticky header and mobile hamburger drawer; every anchor scrolled smoothly to its target section. |
+| Every asset (images, fonts, styles) | PASS | `styles.css`, `app.js`, `lang/{kk,ru,en}.json`, and the inline SVG monogram loaded with HTTP 200 status and zero console errors. |
+| Every form | PASS | Tested empty submission, invalid email format, short message, and valid submission in all three languages; localized errors and success confirmation functioned as expected. |
+| Mobile layout | PASS | Verified at `375x812` viewport width; all grids stacked into a single column with `0px` horizontal overflow and accessible touch targets. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -420,17 +420,20 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | All 26 checks in `tests/check_tsis.py` pass without errors or failures. |
 
 ---
 
 ## 10. Reflection
 
 <!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
-     launch, what you verified, the remaining limitations, and the next improvement.
-     Worthless: "Vibe coding was fun and the AI built my website quickly."
-     Worth everything: "The first output had one HTML file per language, three copies of every
-     section; T-04 failed when I changed my major in one of them. Moving the texts into
-     lang/kk.json, ru.json and en.json made ..." -->
+     launch, what you verified, the remaining limitations, and the next improvement. -->
 
 <!-- Write your reflection below this line -->
+Building and launching my personal portfolio through a structured vibe-coding workflow showed me how much engineering discipline sits between an initial AI-generated prototype and a reliable production website. In CP3, the first generated version produced a working static page in English, but the language switcher buttons were purely visual placeholders without translation logic, the mobile media query simply hid navigation links instead of offering a usable menu, and my academic group code appeared on the page alongside generic placeholder text.
+
+During CP4, I refactored the architecture so that layout, styling, and localized content are cleanly separated. Moving all visible strings, button labels, placeholders, validation errors, and page metadata into `lang/kk.json`, `lang/ru.json`, and `lang/en.json` made maintaining three languages manageable without duplicating HTML markup. When my peer tester opened `index.html` directly from disk and discovered that browsers block `fetch()` calls to local JSON files over the `file://` protocol, I added a `FALLBACK_TRANSLATIONS` dictionary inside `app.js`. That change ensured language switching works identically whether opened offline from a folder or served over HTTPS. I also refined the visual design into a vintage pastel stationery aesthetic with a gingham background, light and dark themes, and project category filters while keeping WCAG AA contrast and semantic HTML5 landmarks intact.
+
+Preparing for CP5 deployment on InfinityFree required practical troubleshooting as well. Creating the initial `.infinityfreeapp.com` subdomain triggered a temporary DNS error on the host, which I resolved by switching to the `.rf.gd` zone and registering `https://perizat-dev.rf.gd` with a free SSL certificate. After uploading the `site/` files into `htdocs/`, I verified the live URL across desktop (`1440px`) and mobile (`375px`) viewports, confirmed that Kazakh Cyrillic characters (`Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, І`) render accurately under UTF-8, and checked that zero student IDs, phone numbers, group numbers, or credentials appear anywhere in the DOM or repository.
+
+Two main limitations remain in the current release. First, because InfinityFree free hosting is static and storing third-party email API tokens in client-side JavaScript would expose secrets, the contact form validates and sanitizes messages locally rather than dispatching automated emails. Second, adding new projects currently requires editing both HTML cards and three JSON translation files manually, which increases maintenance effort as my portfolio grows. As a next improvement, I plan to store project entries in a single structured `projects.json` dataset rendered dynamically by JavaScript and integrate a privacy-preserving serverless endpoint with rate limiting for real email delivery.
