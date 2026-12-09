@@ -10,9 +10,9 @@ def validate_request(payload: dict) -> tuple[bool, str]:
     days = payload.get("days")
     status = payload.get("item_status")
 
-    if not req_id or not isinstance(req_id, str):
-        return False, "INVALID_INPUT: request_id is required"
-    if item not in ALLOWED_ITEMS:
+    if not isinstance(req_id, str) or not req_id.strip():
+        return False, "INVALID_INPUT: request_id must be a non-empty string"
+    if not isinstance(item, str) or item.strip().lower() not in ALLOWED_ITEMS:
         return False, f"INVALID_ITEM: unsupported equipment '{item}'"
     if isinstance(days, bool) or not isinstance(days, int) or days < 1 or days > 7:
         return False, "INVALID_DAYS: days must be an integer between 1 and 7"
