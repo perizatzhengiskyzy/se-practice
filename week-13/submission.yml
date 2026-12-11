@@ -1,0 +1,48 @@
+schema: 1
+week: "13"
+
+student:
+  name: Perizat Zhengiskyzy
+  student_id: 24B031038
+  github: perizatzhengiskyzy
+
+assistant:
+  tool: Gemini
+  model: not displayed
+
+project:
+  starting_point: week-12
+  baseline_commit: 65af0b1
+  language: ts
+
+workflow:
+  issues: [19, 20]
+  pull_request: 21
+  reviewer: yrysbekshadi
+  reviewed_pr: https://github.com/yrysbekshadi/Software/pull/24
+  decision: merged
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 2
+
+checker:
+  pass: 21
+  fail: 0
+  error: 0
+  commit: 29940ef
+  known_fails: []
+
+review_findings:
+  - "C3 (#19): reviewer yrysbekshadi pointed out that the message applies to any duration > 120 minutes, so I refined validation.ts to suggest splitting into smaller bookings of up to 120 minutes each."
+  - "C3 (#20): reviewer yrysbekshadi suggested asserting the exact phrase '121 minutes is too long' in booking.test.ts, which strengthened the regression test in commit 29940ef."
+  - "Merge gate (PR #21): after addressing both comments in 29940ef and receiving final Approve from yrysbekshadi, I merged PR #21 into week-13."
+
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
