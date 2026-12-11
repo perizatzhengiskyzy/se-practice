@@ -68,7 +68,7 @@ export function validateCheckInput(raw: RawCheckInput): ValidationOutcome {
     return {
       valid: false,
       reasonCode: 'too_long',
-      message: `${duration} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the booking.`,
+      message: `${duration} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the time into smaller bookings of up to 120 minutes each.`,
     };
   }
 

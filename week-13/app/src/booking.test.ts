@@ -181,9 +181,9 @@ describe('Week 13 - Regression Tests (Issue #20)', () => {
     const res = evaluateContract({ start: '11:30', durationMinutes: 121, roomBlocked: 'no', now: '09:00' });
     expect(res.isAvailable).toBe(false);
     expect(res.reasonCode).toBe('too_long');
-    expect(res.message).toContain('121');
+    expect(res.message).toContain('121 minutes is too long');
     expect(res.message).toContain('120');
-    expect(res.message).toMatch(/120 minutes or less|split/i);
+    expect(res.message).toMatch(/smaller bookings of up to 120 minutes/i);
   });
 });
 
