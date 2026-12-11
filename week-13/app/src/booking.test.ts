@@ -131,6 +131,8 @@ describe('Week 12 - Common Contract T1-T8', () => {
     expect(res.reasonCode).toBe('available');
   });
 
+  
+
   test('T2: 10:30, 60 min -> overlap with B1', () => {
     const res = evaluateContract({ start: '10:30', durationMinutes: 60, roomBlocked: 'no', now: '09:00' });
     expect(res.isAvailable).toBe(false);
@@ -173,4 +175,16 @@ describe('Week 12 - Common Contract T1-T8', () => {
       { id: 'B2', start: 840, end: 900 },
     ]);
   });
+
+describe('Week 13 - Regression Tests (Issue #20)', () => {
+  test('C3: 121 minutes is too_long and says the limit', () => {
+    const res = evaluateContract({ start: '11:30', durationMinutes: 121, roomBlocked: 'no', now: '09:00' });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('too_long');
+    expect(res.message).toContain('121 minutes is too long');
+    expect(res.message).toContain('120');
+    expect(res.message).toMatch(/smaller bookings of up to 120 minutes/i);
+  });
+});
+
 });
